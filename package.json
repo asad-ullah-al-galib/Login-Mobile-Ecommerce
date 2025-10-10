@@ -1,0 +1,16 @@
+{
+  "name": "nanitex-mobile-ecommerce",
+  "version": "1.0.0",
+  "description": "Mobile Ecommerce Platform",
+  "main": "index.html",
+  "scripts": {
+    "build-css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+    "watch-css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  },
+  "keywords": ["ecommerce", "mobile", "tailwind"],
+  "author": "",
+  "license": "MIT"
+}

@@ -4,16 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>NaniteX — Create Account</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./login.css" />
+  
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"></noscript>
+  
+  <!-- DNS prefetch for external resources -->
+  <link rel="dns-prefetch" href="//fonts.googleapis.com">
+  <link rel="dns-prefetch" href="//fonts.gstatic.com">
+  <link rel="dns-prefetch" href="//cdn.tailwindcss.com">
+  
+  <!-- Load Tailwind CSS with async -->
+  <script src="https://cdn.tailwindcss.com" async></script>
+  <link rel="stylesheet" href="./main.css" />
 </head>
 <body class="bg-neutral-50 min-h-screen flex flex-col">
   <!-- Premium Navbar -->
   <nav class="bg-white shadow-lg border-b border-neutral-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
         <!-- Logo -->
         <div class="flex items-center">
@@ -34,8 +42,8 @@
           <a href="#" class="text-gray-700 hover:text-orange-400 transition-colors">Contact</a>
         </div>
 
-        <!-- User Actions -->
-        <div class="flex items-center space-x-4">
+        <!-- Desktop User Actions -->
+        <div class="hidden md:flex items-center space-x-4">
           <!-- Search Icon -->
           <button class="p-2 text-gray-700 hover:text-orange-400 transition-colors">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -61,21 +69,57 @@
         </div>
 
         <!-- Mobile menu button -->
-        <button class="md:hidden p-2 text-gray-700 hover:text-orange-400 transition-colors">
+        <button id="mobile-menu-button" class="md:hidden p-2 text-gray-700 hover:text-orange-400 transition-colors">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
         </button>
       </div>
-    </div>
-  </nav>
+
+      <!-- Mobile Navigation Menu -->
+      <div id="mobile-menu" class="md:hidden hidden absolute inset-x-0 top-full z-50">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gray-50 rounded-lg mt-2">
+          <a href="./index.html" class="block px-3 py-2 text-gray-700 hover:text-orange-400 hover:bg-orange-50 rounded-md transition-colors">Home</a>
+          <a href="#" class="block px-3 py-2 text-gray-700 hover:text-orange-400 hover:bg-orange-50 rounded-md transition-colors">Products</a>
+          <a href="#" class="block px-3 py-2 text-gray-700 hover:text-orange-400 hover:bg-orange-50 rounded-md transition-colors">Categories</a>
+          <a href="#" class="block px-3 py-2 text-gray-700 hover:text-orange-400 hover:bg-orange-50 rounded-md transition-colors">About</a>
+          <a href="#" class="block px-3 py-2 text-gray-700 hover:text-orange-400 hover:bg-orange-50 rounded-md transition-colors">Contact</a>
+          
+          <!-- Mobile User Actions -->
+          <div class="border-t border-gray-200 pt-3 mt-3">
+            <div class="flex items-center justify-between px-3 py-2">
+              <div class="flex items-center space-x-3">
+                <button class="p-2 text-gray-700 hover:text-orange-400 transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                  </svg>
+                </button>
+                <button class="p-2 text-gray-700 hover:text-orange-400 transition-colors relative">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                  </svg>
+                  <span class="absolute -top-1 -right-1 bg-orange-400 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                </button>
+              </div>
+            </div>
+            <div class="px-3 py-2 space-y-2">
+              <a href="./login.html" class="block w-full text-center text-gray-700 hover:text-orange-400 transition-colors font-medium py-2">
+                Login
+              </a>
+              <a href="./create-account.html" class="block w-full text-center bg-orange-400 hover:bg-orange-500 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                Sign Up
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
 
   <!-- Main Content -->
-  <main class="flex-1 flex items-center justify-center p-4">
-    <div class="w-full max-w-md">
-      <section class="bg-white rounded-2xl shadow-card p-6 sm:p-8">
+  <main class="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-8">
+    <div class="w-full max-w-sm sm:max-w-md">
+      <section class="bg-white rounded-2xl shadow-card p-4 sm:p-6 lg:p-8">
         <p class="text-center text-sm text-orange-400 font-medium tracking-wide">Join <span class="text-neutral-500 font-normal">NaniteX</span></p>
-        <h1 class="mt-1 text-center text-4xl font-extrabold text-orange-400">Create Account</h1>
+        <h1 class="mt-1 text-center text-3xl sm:text-4xl font-extrabold text-orange-400">Create Account</h1>
         <p class="mt-1 text-center text-xs text-neutral-500">Start your shopping journey with us</p>
 
         <form class="mt-6 space-y-4" action="#" method="post">
@@ -240,6 +284,31 @@
   </footer>
 
   <script>
+    // Mobile menu toggle functionality
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuButton?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      document.body.classList.toggle('overflow-hidden', !mobileMenu.classList.contains('hidden'));
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (event) => {
+      if (!mobileMenuButton.contains(event.target) && !mobileMenu.contains(event.target)) {
+        mobileMenu.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+    });
+
+    // Close mobile menu on window resize to desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) {
+        mobileMenu.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+    });
+
     // Password visibility toggle for password field
     const togglePassword = document.getElementById('togglePassword');
     const password = document.getElementById('password');
